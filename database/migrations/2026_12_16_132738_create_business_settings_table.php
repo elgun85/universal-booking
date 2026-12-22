@@ -17,9 +17,11 @@ return new class extends Migration
                 ->constrained()
                 ->cascadeOnDelete();
 
-            $table->string('key', 100)->unique();
+            $table->string('key', 100);
             $table->json('value')->nullable();
             $table->timestamps();
+
+            $table->unique(['business_profile_id', 'key']);
         });
     }
 

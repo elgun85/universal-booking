@@ -133,11 +133,13 @@ class Appointment extends Model
 
     public function getIsPaidAttribute(): bool
     {
-        $paid = $this->payments()
-            ->where('status', 'paid')
-            ->sum('amount');
+        if ($this->total_price === null) {
+            return false;
+        }
 
-        return (float) $paid >=
-            (float) $this->total_price;
+        $payable = max(0, (float) $this->total_price - (float) $this->discount_amount);
+        $paid = (float) $this->payments()->paid()->sum('amount');
+
+        return round($paid, 2) >= round($payable, 2);
     }
 }

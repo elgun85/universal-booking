@@ -17,6 +17,8 @@ class AppointmentService extends Model
         'duration',
         'quantity',
         'line_total',
+        'buffer_before',
+        'buffer_after',
     ];
 
     protected function casts(): array

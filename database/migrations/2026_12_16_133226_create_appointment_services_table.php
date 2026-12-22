@@ -27,6 +27,8 @@ return new class extends Migration
 
             $table->unsignedSmallInteger('duration')->nullable();
             $table->unsignedSmallInteger('quantity')->default(1);
+            $table->unsignedSmallInteger('buffer_before')->default(0);
+            $table->unsignedSmallInteger('buffer_after')->default(0);
             $table->decimal('line_total', 12, 2);
 
             $table->timestamps();
