@@ -5,6 +5,7 @@ namespace App\Filament\Resources\BusinessProfiles\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -14,8 +15,17 @@ class BusinessProfilesTable
     {
         return $table
             ->columns([
+                ImageColumn::make('logo')
+                    ->label(__('resource.logo'))
+                    ->disk('public')
+                    ->circular()
+                    ->url(fn($record) => $record->logo ? asset('storage/' . $record->logo) : null)
+                    ->openUrlInNewTab()
+                    ->size(50),
+
                 TextColumn::make('name')
                     ->label(__('resource.name'))
+                    ->copyable()
                     ->sortable()
                     ->searchable(),
 
@@ -25,23 +35,23 @@ class BusinessProfilesTable
                     ->searchable(),
 
                 TextColumn::make('address')
-                ->label(__('resource.address'))
+                    ->label(__('resource.address'))
+                    ->copyable()
                     ->searchable(),
 
-                TextColumn::make('email')                
+                TextColumn::make('email')
                     ->label(__('resource.email'))
+                    ->copyable()
                     ->searchable(),
 
                 TextColumn::make('phone')
                     ->label(__('resource.phone'))
-                    ->searchable(),
-                    
-                TextColumn::make('website')
-                    ->label(__('resource.website'))
+                    ->copyable()
                     ->searchable(),
 
-                TextColumn::make('logo')
-                    ->label(__('resource.logo'))
+                TextColumn::make('website')
+                    ->label(__('resource.website'))
+                    ->copyable()
                     ->searchable(),
 
                 TextColumn::make('timezone')
@@ -55,7 +65,7 @@ class BusinessProfilesTable
                 TextColumn::make('locale')
                     ->label(__('resource.locale'))
                     ->searchable(),
-                    
+
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

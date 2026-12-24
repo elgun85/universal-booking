@@ -34,8 +34,7 @@ class BusinessProfileForm
                     ->tel(),
                 TextInput::make('website')
                     ->label(__('resource.website'))
-                    ->maxLength(255)
-                    ->url(),
+                    ->maxLength(255),
                 FileUpload::make('logo')
                     ->label(__('resource.logo'))
                     ->maxSize(40024)

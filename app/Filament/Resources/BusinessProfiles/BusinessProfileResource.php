@@ -45,7 +45,9 @@ class BusinessProfileResource extends Resource
 
     public static function table(Table $table): Table
     {
-        return BusinessProfilesTable::configure($table);
+        return
+        
+        BusinessProfilesTable::configure($table);
     }
 
     public static function getRelations(): array
