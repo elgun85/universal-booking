@@ -33,6 +33,18 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
+            ->navigationGroups(
+                [
+                    __('resource.navigationGroup.business'),
+                    __('resource.navigationGroup.services'),
+                    __('resource.navigationGroup.team'),
+                    __('resource.navigationGroup.customer'),
+                    __('resource.navigationGroup.appointment'),
+                    __('resource.navigationGroup.finance'),
+                    __('resource.navigationGroup.notifications'),
+                    __('resource.navigationGroup.system'),
+                ]
+            )
             ->pages([
                 Dashboard::class,
             ])
