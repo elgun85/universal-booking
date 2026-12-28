@@ -81,6 +81,30 @@ return
         "currency" => "Currency",
         "locale" => "Locale",
         "noImage" => "No Image",
+        "business_profile_id" => "Business Profile ID",
+        "setting" => "Setting",
+        "enabled" => "Enabled",
+        "days" => "Days",
+        "hours" => "Hours",
+        "yes" => "Yes",
+        "no" => "No",
+        "value" => "Value",
+        "modelLabel" => "",
+
+        "maximum_advance_booking" => "Maximum Advance Booking",
+        "cancellation_notice" => "Cancellation Notice",
+
+        "business_settings" => [
+            "online_booking_enabled" => "Online Booking",
+            "auto_confirm_appointments" => "Auto Confirm Appointments",
+            "booking_advance_days" => "Maximum Advance Booking",
+            "cancellation_notice_hours" => "Cancellation Notice",
+        ],
+
+        'business' => [
+            'modelLabel' => 'Business Profile',
+            'pluralModelLabel' => 'Business Profiles',
+        ],
 
 
         /*         

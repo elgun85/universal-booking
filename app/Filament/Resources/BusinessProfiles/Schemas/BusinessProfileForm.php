@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\BusinessProfiles\Schemas;
 
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -35,26 +36,52 @@ class BusinessProfileForm
                 TextInput::make('website')
                     ->label(__('resource.website'))
                     ->maxLength(255),
+
                 FileUpload::make('logo')
                     ->label(__('resource.logo'))
-                    ->maxSize(40024)
+                    ->image()
+                    ->maxSize(5120)
                     ->disk('public')
                     ->directory('logos')
-                    ->imageEditor()
-                    ->reorderable()
+                    ->visibility('public')
+                    // ->imageEditor()
+                    //->reorderable()
                     ->openable()
                     ->deletable(true)
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/gif'])
                     ->placeholder(__('resource.noImage')),
-                TextInput::make('timezone')
-                    ->label(__('resource.timezone'))
-                    ->maxLength(20),
-                TextInput::make('currency')
+
+
+                Select::make('timezone')
+                    ->options(array_combine(timezone_identifiers_list(), timezone_identifiers_list()))
+                    ->searchable(),
+
+                Select::make('currency')
                     ->label(__('resource.currency'))
-                    ->maxLength(10),
-                TextInput::make('locale')
+                    ->options([
+                        'AZN' => 'AZN',
+                        'USD' => 'USD',
+                        'EUR' => 'EUR',
+                        'GBP' => 'GBP',
+                        'TRY' => 'TRY',
+                    ])
+                    ->default('USD')
+                    ->searchable()
+                    ->native(false),
+
+                Select::make('locale')
                     ->label(__('resource.locale'))
-                    ->maxLength(50),
+                    ->options([
+                        'az' => 'Azərbaycan (az)',
+                        'en' => 'English (en)',
+                        'ru' => 'Русский (ru)',
+                        'tr' => 'Türkçe (tr)',
+                    ])
+                    ->default('en')
+                    ->searchable()
+                    ->native(false)
+                    ->required(),
+
                 Textarea::make('description')
                     ->label(__('resource.description'))
                     ->maxLength(600)

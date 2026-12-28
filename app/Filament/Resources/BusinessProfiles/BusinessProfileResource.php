@@ -5,6 +5,7 @@ namespace App\Filament\Resources\BusinessProfiles;
 use App\Filament\Resources\BusinessProfiles\Pages\CreateBusinessProfile;
 use App\Filament\Resources\BusinessProfiles\Pages\EditBusinessProfile;
 use App\Filament\Resources\BusinessProfiles\Pages\ListBusinessProfiles;
+use App\Filament\Resources\BusinessProfiles\RelationManagers\BusinessSettingsRelationManager;
 use App\Filament\Resources\BusinessProfiles\Schemas\BusinessProfileForm;
 use App\Filament\Resources\BusinessProfiles\Tables\BusinessProfilesTable;
 use App\Models\BusinessProfile;
@@ -53,7 +54,7 @@ class BusinessProfileResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+           BusinessSettingsRelationManager::class,
         ];
     }
 

@@ -21,7 +21,7 @@ class BusinessProfile extends Model
         'locale',
     ];
 
-    public function settings()
+    public function businessSettings()
     {
         return $this->hasMany(BusinessSetting::class);
     }
