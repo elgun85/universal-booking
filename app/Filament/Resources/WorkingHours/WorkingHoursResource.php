@@ -14,6 +14,7 @@ use Filament\Tables\Table;
 
 class WorkingHoursResource extends Resource
 {
+    protected static ?int $navigationSort = 4;
 
     public static function getNavigationGroup(): string
     {

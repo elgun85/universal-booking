@@ -77,6 +77,7 @@ return
         "description" => "Description",
         "website" => "Website",
         "logo" => "Logo",
+        "image" => "Photo",
         "timezone" => "Timezone",
         "currency" => "Currency",
         "locale" => "Locale",
@@ -204,7 +205,15 @@ return
             'modelLabel' => 'Notification Log',
             'pluralModelLabel' => 'Notification Logs',
         ],
-
+        'days_short' => [
+            1 => 'Mon',
+            2 => 'Tue',
+            3 => 'Wed',
+            4 => 'Thu',
+            5 => 'Fri',
+            6 => 'Sat',
+            7 => 'Sun',
+        ],
 
         /*         
          

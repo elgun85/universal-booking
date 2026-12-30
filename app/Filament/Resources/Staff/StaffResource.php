@@ -5,6 +5,8 @@ namespace App\Filament\Resources\Staff;
 use App\Filament\Resources\Staff\Pages\CreateStaff;
 use App\Filament\Resources\Staff\Pages\EditStaff;
 use App\Filament\Resources\Staff\Pages\ListStaff;
+use App\Filament\Resources\Staff\RelationManagers\TimeOffsRelationManager;
+use App\Filament\Resources\Staff\RelationManagers\WorkingHoursRelationManager;
 use App\Filament\Resources\Staff\Schemas\StaffForm;
 use App\Filament\Resources\Staff\Tables\StaffTable;
 use App\Models\Staff;
@@ -16,6 +18,9 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class StaffResource extends Resource
 {
+    protected static ?int $navigationSort = 1;
+
+
     public static function getNavigationGroup(): string
     {
         return __('resource.navigationGroup.team');
@@ -36,7 +41,8 @@ class StaffResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            WorkingHoursRelationManager::class,
+            TimeOffsRelationManager::class,
         ];
     }
 

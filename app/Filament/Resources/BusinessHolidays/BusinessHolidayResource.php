@@ -14,12 +14,15 @@ use Filament\Tables\Table;
 
 class BusinessHolidayResource extends Resource
 {
+    protected static ?int $navigationSort = 5;
+
+
     public static function getNavigationGroup(): string
     {
         return __('resource.navigationGroup.team');
     }
 
-        public  static function getNavigationLabel(): string
+    public  static function getNavigationLabel(): string
     {
         return __('resource.businessHoliday.navigationLabel');
     }

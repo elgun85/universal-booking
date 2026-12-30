@@ -14,12 +14,14 @@ use Filament\Tables\Table;
 
 class CustomerNoteResource extends Resource
 {
-        public static function getNavigationGroup(): string
+    protected static ?int $navigationSort = 2;
+
+    public static function getNavigationGroup(): string
     {
         return __('resource.navigationGroup.customer');
     }
 
-            public  static function getNavigationLabel(): string
+    public  static function getNavigationLabel(): string
     {
         return __('resource.customerNote.navigationLabel');
     }

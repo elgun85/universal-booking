@@ -18,12 +18,14 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class CustomerResource extends Resource
 {
-        public static function getNavigationGroup(): string
+    protected static ?int $navigationSort = 1;
+
+    public static function getNavigationGroup(): string
     {
         return __('resource.navigationGroup.customer');
     }
 
-            public  static function getNavigationLabel(): string
+    public  static function getNavigationLabel(): string
     {
         return __('resource.customer.navigationLabel');
     }
