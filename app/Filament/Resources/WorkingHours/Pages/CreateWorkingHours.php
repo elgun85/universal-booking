@@ -8,4 +8,8 @@ use Filament\Resources\Pages\CreateRecord;
 class CreateWorkingHours extends CreateRecord
 {
     protected static string $resource = WorkingHoursResource::class;
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 }

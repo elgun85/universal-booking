@@ -9,6 +9,10 @@ use Filament\Resources\Pages\EditRecord;
 class EditCustomerNote extends EditRecord
 {
     protected static string $resource = CustomerNoteResource::class;
+    protected function getRedirectUrl(): string
+    {
+        return $this->getResource()::getUrl('index');
+    }
 
     protected function getHeaderActions(): array
     {

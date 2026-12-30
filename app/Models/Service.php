@@ -38,7 +38,7 @@ class Service extends Model
 
     public function category()
     {
-        return $this->belongsTo(ServiceCategory::class, 'category_id');
+        return $this->belongsTo(ServiceCategory::class, 'category_id')->where('is_active', true);
     }
 
     public function staff()
@@ -63,8 +63,8 @@ class Service extends Model
     protected  function searchService(Builder $query, string $search): Builder
     {
         return $query->when(
-            $search,
-            fn($q) => $q->where('name', 'like', "%{$search}%")
+            filled($search),
+            fn(Builder $q) => $q->where('name', 'like', "%{$search}%")
         );
     }
     #[Scope]

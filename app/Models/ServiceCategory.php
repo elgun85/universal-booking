@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Override;
 
 class ServiceCategory extends Model
 {
@@ -39,6 +40,16 @@ class ServiceCategory extends Model
     public function services()
     {
         return $this->hasMany(Service::class, 'category_id');
+    }
+
+
+    protected static function booted(): void
+    {
+        static::deleting(function (ServiceCategory $category) {
+            if ($category->services()->exists() || $category->children()->exists()) {
+                return false;
+            }
+        });
     }
 
     #[Scope]
